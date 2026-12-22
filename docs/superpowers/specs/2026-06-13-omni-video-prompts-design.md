@@ -10,8 +10,8 @@ Từ kịch bản B9 (Lò) → sinh **bộ prompt video Omni** cho cả 30 ngày
 - **Thêm vào auto-pipeline (bước 5)** + nút riêng "🎥 Sinh prompt video (cả loạt)" + nút 🎥 từng dòng + export .md/.csv.
 
 ## Data
-- `S.dna.skuld.vref = { character, product, style }` — bộ tham chiếu kênh (sinh 1 lần từ DNA, editable).
-- `S.dna.skuld.vprompts = { '<title>': { shots:[{seq,dur:10,prompt,onscreen}], at } }` — chuỗi 10s/script.
+- `S.dna.viralDojo.vref = { character, product, style }` — bộ tham chiếu kênh (sinh 1 lần từ DNA, editable).
+- `S.dna.viralDojo.vprompts = { '<title>': { shots:[{seq,dur:10,prompt,onscreen}], at } }` — chuỗi 10s/script.
 
 ## Hàm
 - `ensureVRef()` — nếu chưa có vref: 1 call Gemini sinh nhân vật on-camera nhất quán + mô tả sản phẩm + style (English, cho video model). `genVRef()` (sinh lại), `saveVRef()` (lưu khi sửa), `renderVRef()`.
@@ -22,4 +22,4 @@ Từ kịch bản B9 (Lò) → sinh **bộ prompt video Omni** cho cả 30 ngày
 - Wiring: thêm bước 5 vào `runFullPipeline` (sau chấm, trước đẩy ops); tab Lò mở gọi `renderVRef()`+`renderVPrompts()`; init `vref/vprompts` default.
 
 ## Bất biến / verify
-Chỉ THÊM. Mọi state vào `S.dna.skuld.*`. Single-file. Verify: node --check; 0 trùng hàm/ID; hàm mới + bước 5 pipeline có mặt.
+Chỉ THÊM. Mọi state vào `S.dna.viralDojo.*`. Single-file. Verify: node --check; 0 trùng hàm/ID; hàm mới + bước 5 pipeline có mặt.

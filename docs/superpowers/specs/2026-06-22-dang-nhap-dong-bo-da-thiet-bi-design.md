@@ -184,7 +184,7 @@ Nội dung: *"Bản trên cloud đã được cập nhật từ thiết bị kh�
 - **Worker:** `cd zernio-worker`-kiểu thư mục mới `dojo-sync/` → `wrangler d1 create dojo` →
   điền `database_id` vào `wrangler.toml` → `wrangler d1 execute dojo --file=schema.sql` →
   `wrangler secret put ADMIN_TOKEN` → `wrangler deploy`.
-- **Pages:** đẩy `index.html` (+ `coreviral-tri-thuc.html`) lên **Cloudflare Pages** (kết nối
+- **Pages:** đẩy `index.html` (+ `viral-dojo-tri-thuc.html`) lên **Cloudflare Pages** (kết nối
   repo GitHub hoặc `wrangler pages deploy`). Mọi thiết bị mở cùng URL Pages.
 - Điền `SYNC_URL` (URL worker đã deploy) vào `index.html` trước khi deploy Pages.
 

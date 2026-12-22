@@ -46,7 +46,7 @@ JS & toàn bộ markup dùng các biến này → đổi màu app = đổi giá 
 
 ### Tabs & view containers (KHÔNG đổi)
 7 tab dùng `data-v` và container `#v-<tên>`:
-`home · lib · skuld · ops · dist · conn · dna`
+`home · lib · viralDojo · ops · dist · conn · dna`
 (nút tab có class `tab` + `data-v="..."`; JS toggle `#v-...`). Đổi nhãn/icon OK, **giữ data-v
 và id v-***.
 

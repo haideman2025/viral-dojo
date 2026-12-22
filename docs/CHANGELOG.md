@@ -14,12 +14,12 @@
 - GitHub Actions deploy GitHub Pages khi push `main`.
 
 ### Hạ tầng
-- Engine chấm chung `runGrade()` + helper `geminiCall()`; gating data-driven `UNLOCK[]`; rubric lấy nguyên văn từ `coreviral-tri-thuc.html`; mọi prompt kèm `brandContext()`.
+- Engine chấm chung `runGrade()` + helper `geminiCall()`; gating data-driven `UNLOCK[]`; rubric lấy nguyên văn từ `viral-dojo-tri-thuc.html`; mọi prompt kèm `brandContext()`.
 - `CLAUDE.md`: kiến trúc, nguyên tắc bất biến, rubric 6 trạm, Definition of Done.
 
 ## v0.1
 - Trạm 1 đầy đủ (matrix builder + AI grader/coach/autofill), Brand Vault, Connection Hub (Gemini/Apify/xlsx), Channel DNA export, progress localStorage.
 
 ## v0.3 — 2026-06-12
-- Merge bản full (Trạm 1-6 + GENERATE v1 + Trạm 5 smart-hunt v2) với tab 🏭 SKULD (scorecard 1000đ, phân tích chuyên sâu 18 câu, liên kết ý tưởng)
+- Merge bản full (Trạm 1-6 + GENERATE v1 + Trạm 5 smart-hunt v2) với tab 🏭 VIRAL DOJO (scorecard 1000đ, phân tích chuyên sâu 18 câu, liên kết ý tưởng)
 - Khôi phục index.html full bị ghi đè ở f720020

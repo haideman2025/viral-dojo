@@ -1,13 +1,13 @@
 # CLAUDE.md — VIRAL DOJO
 
 > Hướng dẫn cho mọi AI/dev làm việc trên repo này. Đọc trước khi sửa code.
-> Nguồn sự thật chi tiết: [docs/BLUEPRINT.md](docs/BLUEPRINT.md) (product spec) · [coreviral-tri-thuc.html](coreviral-tri-thuc.html) (giáo trình + rubric gốc).
+> Nguồn sự thật chi tiết: [docs/BLUEPRINT.md](docs/BLUEPRINT.md) (product spec) · [viral-dojo-tri-thuc.html](viral-dojo-tri-thuc.html) (giáo trình + rubric gốc).
 
 ---
 
 ## 1. Sản phẩm & Kiến trúc hiện tại
 
-**VIRAL DOJO** — ứng dụng *Learn-to-Ship*: người dùng học xây kênh TikTok viral theo giáo trình **COREVIRAL (6 trạm)**, thực hành ngay trong app, **AI chấm điểm theo rubric 100đ**, kết thúc bằng 1 kênh hoàn chỉnh + 30 ngày content (cổng GENERATE).
+**VIRAL DOJO** — ứng dụng *Learn-to-Ship*: người dùng học xây kênh TikTok viral theo giáo trình **VIRAL DOJO (6 trạm)**, thực hành ngay trong app, **AI chấm điểm theo rubric 100đ**, kết thúc bằng 1 kênh hoàn chỉnh + 30 ngày content (cổng GENERATE).
 Định vị: **"Đừng học về viral. Hãy ship một kênh viral."**
 
 ### Kiến trúc
@@ -31,7 +31,7 @@
   > Lưu ý: code hiện tại khởi tạo `S.dna = {onboard:{}, m1:{}, scores:{}}` và thêm `brand[]` runtime. Khi build trạm mới, thêm `m2..m6` vào đúng pattern này.
 
 ### Các khối chính trong index.html
-- **4 tab/view**: `home` (Dojo — stations + onboard + trạm), `lib` (📚 Tri thức → deep-link sang coreviral-tri-thuc.html), `conn` (⚡ Kết nối — Connection Hub), `dna` (🧬 Channel DNA — xem/export JSON).
+- **4 tab/view**: `home` (Dojo — stations + onboard + trạm), `lib` (📚 Tri thức → deep-link sang viral-dojo-tri-thuc.html), `conn` (⚡ Kết nối — Connection Hub), `dna` (🧬 Channel DNA — xem/export JSON).
 - **Thanh stations**: `renderStations()` + `ST_NAMES` (7 ô: 6 trạm + 🚀 GENERATE). Trạm done khi điểm ≥70.
 - **Brand Vault**: `addBrandFiles()` / `addBrandPaste()` / `renderVault()` → nạp dữ liệu thương hiệu đa định dạng (txt/md/csv/json/html/paste) vào `S.dna.brand`.
 - **`brandContext(maxLen)`**: hàm sinh bối cảnh thương hiệu — **PHẢI nhúng vào mọi AI prompt**.
@@ -52,11 +52,11 @@
 1. **MVP = single-file**: giữ toàn bộ trong [index.html](index.html) — vanilla JS, **KHÔNG framework, KHÔNG build step, KHÔNG dependency**. Mở file là chạy. (Chuyển Next.js + Supabase chỉ ở phase 2 theo roadmap — không tự ý làm sớm.)
 2. **Bảo mật key**: mọi API key (Gemini, Apify, …) lưu **localStorage phía user**. **TUYỆT ĐỐI không hardcode key, không commit secret** vào repo. App nói chuyện trực tiếp với API chính chủ, không qua server trung gian.
 3. **Mọi trạm theo đúng pattern Trạm 1**:
-   - **Học nhanh** trong `<details class="learn">` (10 phút) + **deep-link** sang `coreviral-tri-thuc.html#<anchor>` để học sâu.
+   - **Học nhanh** trong `<details class="learn">` (10 phút) + **deep-link** sang `viral-dojo-tri-thuc.html#<anchor>` để học sâu.
    - **Form thực hành** đúng việc-cần-làm của module.
    - **3 nút AI**: 🤖 *AI tự làm hết* (kết quả editable, user duyệt cuối) · 💬 *AI hướng dẫn/gợi ý* (không chấm) · 🧠 *Nộp bài — AI chấm theo rubric*.
    - **Đạt ≥70đ → mở trạm sau** (gate). Số lần nộp không giới hạn ở MVP.
-4. **Rubric lấy NGUYÊN VĂN** từ [coreviral-tri-thuc.html](coreviral-tri-thuc.html) — **không tự chế tiêu chí/điểm**. (Bảng rubric chuẩn ở mục 5 dưới.)
+4. **Rubric lấy NGUYÊN VĂN** từ [viral-dojo-tri-thuc.html](viral-dojo-tri-thuc.html) — **không tự chế tiêu chí/điểm**. (Bảng rubric chuẩn ở mục 5 dưới.)
 5. **Output ghi vào `S.dna`** (Channel DNA) qua `save()`. **Trạm sau đọc dữ liệu trạm trước** (vd Trạm 5 dùng keyword Trạm 4; Trạm 6 dùng video Trạm 5).
 6. **AI prompt luôn kèm `brandContext()`** làm bối cảnh — kể cả autofill, coach, lẫn grade ("thực tiễn" phải đối chiếu dữ liệu thương hiệu thật).
 7. **UI tiếng Việt**, **dark theme hiện có** — dùng CSS variables sẵn (`--bg --card --card2 --bd --tx --mut --ac --ac2 --warn --red --blue`), tái dùng class sẵn (`.sec .btn .cc .fb .sc .station .st`...). **Mobile-friendly** (`.row` wrap, `max-width:860px`).
@@ -87,7 +87,7 @@ Một trạm coi là xong khi **tất cả** đạt:
 
 ---
 
-## 5. Rubric chuẩn 6 trạm (nguyên văn từ coreviral-tri-thuc.html)
+## 5. Rubric chuẩn 6 trạm (nguyên văn từ viral-dojo-tri-thuc.html)
 
 > Tổng mỗi trạm = 100đ. Gate mở trạm sau: **≥70đ** (app). *Lưu ý: giáo trình gốc khuyến nghị tự chấm ≥80đ mới qua — giữ 70đ cho UX MVP, có thể siết sau.*
 
@@ -129,5 +129,5 @@ Triết lý: mỗi connector là 1 cổng dữ liệu độc lập, thêm nguồ
 Xem chi tiết: [HANDOFF-DESIGN.md](HANDOFF-DESIGN.md).
 
 - **Design Claude** sở hữu **lớp nhìn**: khối `<style>` + markup mới. **Claude Code** sở hữu **JS/logic + tích hợp + deploy**.
-- **Hợp đồng giao diện (bất biến)**: giữ nguyên tên **biến CSS** (`--bg --card --ac --ac2 --warn --red --tx --mut --bd --card2`), **class vocabulary** (`sec btn cc station st fb row pill tag lock learn cách note mut sc spin`), **tab `data-v`** (`home lib skuld ops dist conn dna`) + container `#v-*`, và **mọi `id` / `onclick` đang có** (JS bám vào). Restyle/đổi layout thoải mái, đừng đổi các tên này.
+- **Hợp đồng giao diện (bất biến)**: giữ nguyên tên **biến CSS** (`--bg --card --ac --ac2 --warn --red --tx --mut --bd --card2`), **class vocabulary** (`sec btn cc station st fb row pill tag lock learn cách note mut sc spin`), **tab `data-v`** (`home lib viralDojo ops dist conn dna`) + container `#v-*`, và **mọi `id` / `onclick` đang có** (JS bám vào). Restyle/đổi layout thoải mái, đừng đổi các tên này.
 - **Luồng**: Design xuất CSS/markup → Claude Code ráp trên nhánh `design-ui` → deploy preview → duyệt → merge `main`. Reskin = chỉ thay `<style>` (0 xung đột). Component mới = giữ id/onclick cũ, Claude Code nối dây.

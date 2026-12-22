@@ -23,7 +23,7 @@ Lỗi v1: biến rubric "có trọng số" thành **cổng AND cứng** (bắt b
 **Chấm theo ĐIỂM CHẤT LƯỢNG 0–100 (bỏ cổng cứng):**
 - Đạt ngưỡng viral: 10 (gate cứng — dưới ngưỡng = loại)
 - Format an toàn: 30 (series/thử nghiệm/thử thách/xếp hạng/chấm điểm) · 18 (review/reaction/so sánh/kể chuyện/tips) · 6 (khác)
-- **🆕 Clone dễ bằng AI: 0–25** (`clone` 0-3 × 25/3) — tiêu chí mới, đúng tinh thần "nhân bản" của COREVIRAL
+- **🆕 Clone dễ bằng AI: 0–25** (`clone` 0-3 × 25/3) — tiêu chí mới, đúng tinh thần "nhân bản" của VIRAL DOJO
 - Liên quan ngành (lỏng): 0–15 (`lienquan` 0-3 × 15/3)
 - Khả năng ứng dụng DN: 0–20 (`ungdung` 0-3 × 20/3)
 - **Giữ = viral · lienquan≥1 · tổng ≥ `M5_PASS`(55).** Hằng số tinh chỉnh được.

@@ -2,7 +2,7 @@
 
 **Ứng dụng Learn-to-Ship: học xây kênh viral bằng cách tạo ra kênh thật, AI chấm bằng rubric thật, đo tiến bộ bằng đơn hàng thật.**
 
-*Build từ: giáo trình COREVIRAL (6 module + rubric 100đ + SKULD 9 bước) + hệ ~30 skill engine sản xuất content + data flywheel 2,1 tỷ GMV TikTok và 12 tháng Meta Ads của Deman International.*
+*Build từ: giáo trình VIRAL DOJO (6 module + rubric 100đ) + nhà máy VIRAL DOJO 9 bước + hệ ~30 skill engine sản xuất content + data flywheel 2,1 tỷ GMV TikTok và 12 tháng Meta Ads của Deman International.*
 
 ---
 
@@ -16,7 +16,7 @@ Câu định vị: **"Đừng học về viral. Hãy ship một kênh viral."**
 
 ## 2. Vì sao là mình — 4 moat
 
-Thứ nhất, **rubric chấm điểm định lượng có sẵn**: COREVIRAL là giáo trình hiếm hoi có rubric 100đ chi tiết từng tiêu chí cho cả 6 bài (vd Module 5: đúng nguồn nước ngoài 10đ, dạng series/thử thách 50đ...). Rubric định lượng = AI chấm được ngay, không cần xây chuẩn từ đầu. Thứ hai, **benchmark từ dữ liệu thật**: 27.653 video / 2,1 tỷ GMV đã phân cụm thành 6 công thức win + 10 insight Meta Ads — AI grader không chấm chay mà đối chiếu "ý tưởng của bạn giống winner cụm nào, GPM benchmark bao nhiêu". Thứ ba, **execution engine đã chạy thực chiến**: viral-grid-master, koc-virtual-builder, content-vo-han, vsl-engine, LP factory + deploy agent — nút "Generate" của app không phải vaporware, nó là các skill đang sản xuất content cho Oniiz hằng ngày. Thứ tư, **distribution sẵn**: cộng đồng EcomLegend dogfood nội bộ, sau đó là tệp seller/học viên sẵn có.
+Thứ nhất, **rubric chấm điểm định lượng có sẵn**: VIRAL DOJO là giáo trình hiếm hoi có rubric 100đ chi tiết từng tiêu chí cho cả 6 bài (vd Module 5: đúng nguồn nước ngoài 10đ, dạng series/thử thách 50đ...). Rubric định lượng = AI chấm được ngay, không cần xây chuẩn từ đầu. Thứ hai, **benchmark từ dữ liệu thật**: 27.653 video / 2,1 tỷ GMV đã phân cụm thành 6 công thức win + 10 insight Meta Ads — AI grader không chấm chay mà đối chiếu "ý tưởng của bạn giống winner cụm nào, GPM benchmark bao nhiêu". Thứ ba, **execution engine đã chạy thực chiến**: viral-grid-master, koc-virtual-builder, content-vo-han, vsl-engine, LP factory + deploy agent — nút "Generate" của app không phải vaporware, nó là các skill đang sản xuất content cho Oniiz hằng ngày. Thứ tư, **distribution sẵn**: cộng đồng EcomLegend dogfood nội bộ, sau đó là tệp seller/học viên sẵn có.
 
 ## 3. User flow — 6 Trạm + Cổng Generate
 
@@ -72,7 +72,7 @@ North-star metric: **số kênh tốt nghiệp có ≥1 video ra đơn trong 30 
 
 ## 8. Rủi ro chính & đối sách
 
-Apify đổi giá/TikTok chặn cào → trừu tượng hoá qua MCP, luôn có 2 actor dự phòng + chế độ nhập tay (app vẫn dùng được không có connector). Người học bỏ giữa chừng → mỗi trạm ≤45 phút, gamification điểm + leaderboard cohort, output từng trạm có giá trị độc lập (Trạm 4 xong là có kho keyword dùng được ngay). Bản quyền giáo trình → COREVIRAL là tài liệu nội bộ team đã mua; khi thương mại hoá cần thoả thuận license/hợp tác với bên bán khoá gốc hoặc viết lại curriculum bằng ngôn ngữ + case data riêng (data Oniiz là của mình — khuyến nghị đi hướng này từ tháng 2). AI chấm sai → luôn hiện breakdown điểm theo tiêu chí + nút "phúc khảo" gửi mentor (cohort).
+Apify đổi giá/TikTok chặn cào → trừu tượng hoá qua MCP, luôn có 2 actor dự phòng + chế độ nhập tay (app vẫn dùng được không có connector). Người học bỏ giữa chừng → mỗi trạm ≤45 phút, gamification điểm + leaderboard cohort, output từng trạm có giá trị độc lập (Trạm 4 xong là có kho keyword dùng được ngay). Bản quyền giáo trình → VIRAL DOJO là tài liệu nội bộ team đã mua; khi thương mại hoá cần thoả thuận license/hợp tác với bên bán khoá gốc hoặc viết lại curriculum bằng ngôn ngữ + case data riêng (data Oniiz là của mình — khuyến nghị đi hướng này từ tháng 2). AI chấm sai → luôn hiện breakdown điểm theo tiêu chí + nút "phúc khảo" gửi mentor (cohort).
 
 ---
 *Viral Dojo Blueprint v1.0 · 11/06/2026 · Đi kèm: viral-dojo-mvp.html (Trạm 1 chạy được)*

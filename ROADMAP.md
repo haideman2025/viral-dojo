@@ -16,7 +16,7 @@
   - `index.html:512` — `S.dna = S.dna || {onboard:{}, m1:{}, scores:{}}`
   - `index.html:515` — `save()` ghi **cả `S`** vào đúng 1 key localStorage `dojo`, rồi re-render.
 - Mọi dữ liệu nằm trong `S.dna`: `onboard`, `m1..m6`, `scores`, `brand` (Brand Vault),
-  `skuld` (scorecard, `scripts`, `vprompts`, `vref`)…
+  `viralDojo` (scorecard, `scripts`, `vprompts`, `vref`)…
 - API key nằm ở `S.keys` (gemini, apify).
 
 **Hệ quả:** app chỉ ôm được **1 dự án/1 kênh**. Tạo kênh mới = phải xoá DNA cũ (`resetDNA`).
@@ -43,7 +43,7 @@ vào dự án `activeId`.
       "name": "Kênh IDC L1-A",
       "createdAt": "2026-06-19",
       "updatedAt": "2026-06-19",
-      "dna": { /* đúng cấu trúc S.dna cũ: onboard, m1..m6, scores, brand, skuld... */ }
+      "dna": { /* đúng cấu trúc S.dna cũ: onboard, m1..m6, scores, brand, viralDojo... */ }
     },
     "proj_xy34": { "name": "Kênh Mỹ phẩm", "createdAt": "...", "dna": { ... } }
   }
@@ -51,7 +51,7 @@ vào dự án `activeId`.
 ```
 
 - `keys` nằm ở **cấp gốc** (ngoài `projects`) → dùng chung, đúng quyết định đã chốt.
-- Mỗi `projects[id].dna` = 1 lần chạy COREVIRAL độc lập = 1 kênh/pack riêng.
+- Mỗi `projects[id].dna` = 1 lần chạy VIRAL DOJO độc lập = 1 kênh/pack riêng.
 
 ### A.3. Cơ chế tương thích (getter)
 
@@ -153,7 +153,7 @@ dữ liệu ở localStorage (không chia sẻ/không truy cập từ xa), khôn
 
 | # | Lớp | Vì sao bắt buộc | Công nghệ gợi ý |
 |---|-----|-----------------|-----------------|
-| 1 | **Tách "COREVIRAL Engine"** | Lõi logic + prompt đang lẫn trong DOM. Agent không có DOM. Tách module thuần (input→output JSON) để Web/CLI/MCP **dùng chung**. | TS module, zero DOM dependency |
+| 1 | **Tách "VIRAL DOJO Engine"** | Lõi logic + prompt đang lẫn trong DOM. Agent không có DOM. Tách module thuần (input→output JSON) để Web/CLI/MCP **dùng chung**. | TS module, zero DOM dependency |
 | 2 | **Backend đa tenant + DB** | localStorage không chia sẻ, không cho truy cập từ xa. | Cloudflare **Workers + D1 (SQL) + R2 (file Vault) + KV** |
 | 3 | **Auth & phân quyền** | Nhiều user/team; agent cần token có scope. | OAuth2 + API token, RBAC (owner/editor/viewer), scope `packs:read packs:write gen:write` |
 | 4 | **API ổn định (REST/GraphQL)** | Hợp đồng cứng cho Web/CLI/MCP cùng gọi. | REST + JSON-Schema (xem B.2) |

@@ -2,7 +2,7 @@
 
 **Đừng học về viral. Hãy ship một kênh viral.**
 
-Ứng dụng Learn-to-Ship: học xây kênh TikTok viral theo giáo trình COREVIRAL (6 trạm), thực hành ngay trong app, AI chấm điểm theo rubric 100đ, kết thúc bằng một kênh hoàn chỉnh + 30 ngày content.
+Ứng dụng Learn-to-Ship: học xây kênh TikTok viral theo giáo trình VIRAL DOJO (6 trạm), thực hành ngay trong app, AI chấm điểm theo rubric 100đ, kết thúc bằng một kênh hoàn chỉnh + 30 ngày content.
 
 ## Chạy
 Mở `index.html` bằng browser — không cần server. (Hoặc deploy GitHub Pages / Cloudflare Pages.)
@@ -27,7 +27,7 @@ Channel DNA đầy → 1 nút sinh: **lịch 30 ngày** · **10 script 5-beat** 
 - **Channel DNA**: file JSON sống qua 6 trạm — export / **import (đổi máy)** / reset.
 - **Tổng quan tiến độ**: % hoàn thành + điểm từng trạm + nút tiếp tục đúng chỗ đang dở.
 - **Chấm offline**: khi chưa có Gemini key, app vẫn chấm heuristic cơ bản.
-- 📚 **Tri thức**: map tới giáo trình COREVIRAL gốc (`coreviral-tri-thuc.html`).
+- 📚 **Tri thức**: map tới giáo trình VIRAL DOJO gốc (`viral-dojo-tri-thuc.html`).
 
 ## Stack
 Single-file HTML + vanilla JS, không framework/build step. Gemini API (`gemini-2.5-flash`, key phía user), Apify REST. Sẽ chuyển Next.js + Supabase ở phase 2 — xem `docs/BLUEPRINT.md`.
@@ -35,8 +35,8 @@ Single-file HTML + vanilla JS, không framework/build step. Gemini API (`gemini-
 ## Đóng góp
 Quy ước commit: `feat:` / `fix:` / `docs:` + mô tả tiếng Việt ngắn. Nguyên tắc bất biến + Definition of Done: xem `CLAUDE.md`.
 
-## 🏭 SKULD (v0.3)
+## 🏭 VIRAL DOJO (v0.3)
 - Scorecard 1000đ/19 câu (2 bộ trọng số: Hình thức/Kết hợp & Kiến thức) chấm ý tưởng TRƯỚC khi quay + AI chấm từ mô tả
 - Dashboard xếp hạng ý tưởng (Xuất sắc ≥80% · Tốt · TB · Cần cải thiện)
 - Phân tích chuyên sâu 18 câu (Sản phẩm · Tone · Hình ảnh · Nhân vật) + AI điền từ Channel DNA
-- Liên kết ý tưởng (SKULD B3): viral gốc → 4 hướng biến thể → ý tưởng nâng cấp → đẩy vào Scorecard
+- Liên kết ý tưởng (VIRAL DOJO B3): viral gốc → 4 hướng biến thể → ý tưởng nâng cấp → đẩy vào Scorecard
