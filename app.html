@@ -1235,15 +1235,23 @@ const _escAttr = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').r
 })();
 S.keys = S.keys || {};
 
-/* LEGACY-NAMES:BEGIN — tên cũ trước khi hệ thống đổi tên thành VIRAL DOJO (docs/agent-os/reviews/RENAME-VIRAL-DOJO.md).
+/* LEGACY-NAMES:BEGIN — tên cũ trước khi hệ thống đổi tên thành VIRAL DOJO (ghi chép đổi tên nằm trong repo Agent OS).
    Đây là chỗ DUY NHẤT trong app còn viết tên cũ. Chuỗi → tên view mới (data-v / qsGo cũ vẫn tới đúng tab).
-   Object DNA → chuyển dữ liệu nhà máy từ khoá cũ sang S.dna.viralDojo (gộp, giá trị mới thắng); trả true khi có đổi. */
+   Object DNA → chuyển dữ liệu nhà máy từ khoá cũ sang S.dna.viralDojo (gộp, giá trị mới thắng; danh sách ý tưởng /
+   nhân vật / liên kết hợp theo title / id / up+goc, nên mục một tab bản cũ thêm sau khi chuyển vẫn còn); trả true khi có đổi. */
 function legacyNames(x){
   if(typeof x==='string') return x==='skuld' ? 'viralDojo' : x;
   if(!x || typeof x!=='object' || !Object.prototype.hasOwnProperty.call(x,'skuld')) return false;
-  const merge=(a,b)=>{ if(!a||typeof a!=='object'||Array.isArray(a)||!b||typeof b!=='object'||Array.isArray(b)) return b===undefined?a:b;
-    const o=Object.assign({},a); for(const k of Object.keys(b)) o[k]=(k in o)?merge(o[k],b[k]):b[k]; return o; };
-  x.viralDojo = (x.viralDojo && typeof x.viralDojo==='object') ? merge(x.skuld, x.viralDojo) : x.skuld;
+  const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+  const idOf=v=>!isObj(v)?null:(typeof v.id==='string'&&v.id)?'id\u0001'+v.id:(typeof v.title==='string'&&v.title)?'title\u0001'+v.title:(typeof v.up==='string'&&typeof v.goc==='string')?'link\u0001'+v.up+'\u0001'+v.goc:null;
+  const union=(a,b)=>{ const ib=b.map(idOf), ia=a.map(idOf); if(ib.includes(null)||ia.includes(null)) return b;
+    const seen=new Set(ib), extra=[]; a.forEach((v,i)=>{ if(!seen.has(ia[i])){ seen.add(ia[i]); extra.push(v); } }); return extra.length?b.concat(extra):b; };
+  const merge=(a,b)=>{ if(Array.isArray(a)&&Array.isArray(b)) return union(a,b);
+    if(!isObj(a)||!isObj(b)) return b===undefined?a:b;
+    if(typeof a.pct==='number'&&typeof b.pct==='number') return b;   // một lần chấm là một khối: không ghép hai lần chấm
+    const o={}; for(const k of Object.keys(a)) if(k!=='__proto__') o[k]=a[k];
+    for(const k of Object.keys(b)) if(k!=='__proto__') o[k]=Object.prototype.hasOwnProperty.call(o,k)?merge(o[k],b[k]):b[k]; return o; };
+  x.viralDojo = isObj(x.viralDojo) ? merge(x.skuld, x.viralDojo) : x.skuld;
   delete x.skuld;
   return true;
 }
@@ -5568,7 +5576,7 @@ async function ocBuildScript(id){ const x=ocItem(id); if(!x)return;
 
 async function ocScoreItem(id){ const x=ocItem(id); if(!x||!x.script)return;
   const body=((x.script.scenes)||[]).map(c=>(c.phan||'')+': '+(c.noidung||'')+' [hình:'+(c.hinhanh||'')+'; trám:'+(c.tram||'')+']').join('\n').slice(0,1600);
-  const o=await geminiCall('Bạn là GIÁM KHẢO VIRAL DOJO cực khó tính. Chấm KỊCH BẢN video theo giáo trình VIRAL DOJO (khung 19 câu B9), thang 100đ — chỉ ≥'+OC_PASS+' mới ĐẠT chuẩn sản xuất, đừng dễ dãi.\nTIÊU CHÍ (mỗi cái 0-100): hook (3s đầu giật/tò mò), insight (đúng nỗi đau/mong muốn khách), cau_chuyen (mạch & cao trào), nhip (nhịp nhanh, đủ cú cắt), san_pham (xuất hiện tự nhiên không gượng), chan_thuc (chất đời/giống thật, nhân vật có cá tính), cta (chốt/cliffhanger rõ), sang_tao (không công thức nhàm, có drama/trend), goc_quay (kịch bản CÓ GỢI Ý góc quay LẠ + bối cảnh HIẾM trong trường "hình ảnh"?), am_thanh (kịch bản CÓ GỢI Ý âm thanh hook/nhạc/SFX trong trường "trám"?). Chấm trên Ý ĐỒ thể hiện trong KỊCH BẢN (chưa cần dựng video), CÔNG BẰNG đúng thực lực — sửa tới đâu cộng điểm tới đó, ĐỪNG nén điểm.\nĐỐI CHIẾU KHUNG B9 (chấm sát các câu này): '+b9Brief()+'\n'+ocCtx(x)+'\nKỊCH BẢN "'+x.title+'":\n'+body+'\nTrả về DUY NHẤT JSON: {"diem":{"hook":0,"insight":0,"cau_chuyen":0,"nhip":0,"san_pham":0,"chan_thuc":0,"cta":0,"sang_tao":0,"goc_quay":0,"am_thanh":0},"tong":0,"manh":["..."],"yeu":["..."],"sua":["2-4 việc cụ thể cần sửa để đạt ≥'+OC_PASS+'"]}. "tong" 0-100 (đánh giá tổng thể, KHÔNG phải cộng dồn).',{json:true,temp:0.2});
+  const o=await geminiCall('Bạn là GIÁM KHẢO VIRAL DOJO cực khó tính. Chấm KỊCH BẢN video theo nhà máy VIRAL DOJO (khung 19 câu B9), thang 100đ — chỉ ≥'+OC_PASS+' mới ĐẠT chuẩn sản xuất, đừng dễ dãi.\nTIÊU CHÍ (mỗi cái 0-100): hook (3s đầu giật/tò mò), insight (đúng nỗi đau/mong muốn khách), cau_chuyen (mạch & cao trào), nhip (nhịp nhanh, đủ cú cắt), san_pham (xuất hiện tự nhiên không gượng), chan_thuc (chất đời/giống thật, nhân vật có cá tính), cta (chốt/cliffhanger rõ), sang_tao (không công thức nhàm, có drama/trend), goc_quay (kịch bản CÓ GỢI Ý góc quay LẠ + bối cảnh HIẾM trong trường "hình ảnh"?), am_thanh (kịch bản CÓ GỢI Ý âm thanh hook/nhạc/SFX trong trường "trám"?). Chấm trên Ý ĐỒ thể hiện trong KỊCH BẢN (chưa cần dựng video), CÔNG BẰNG đúng thực lực — sửa tới đâu cộng điểm tới đó, ĐỪNG nén điểm.\nĐỐI CHIẾU KHUNG B9 (chấm sát các câu này): '+b9Brief()+'\n'+ocCtx(x)+'\nKỊCH BẢN "'+x.title+'":\n'+body+'\nTrả về DUY NHẤT JSON: {"diem":{"hook":0,"insight":0,"cau_chuyen":0,"nhip":0,"san_pham":0,"chan_thuc":0,"cta":0,"sang_tao":0,"goc_quay":0,"am_thanh":0},"tong":0,"manh":["..."],"yeu":["..."],"sua":["2-4 việc cụ thể cần sửa để đạt ≥'+OC_PASS+'"]}. "tong" 0-100 (đánh giá tổng thể, KHÔNG phải cộng dồn).',{json:true,temp:0.2});
   let tong=+o.tong; if(!(tong>=0&&tong<=100)){ const vals=Object.values(o.diem||{}).map(v=>+v||0); tong=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length):0; }
   x.score=Math.round(tong); x.diem=o.diem||{}; x.manh=_arr(o.manh); x.yeu=_arr(o.yeu); x.sua=_arr(o.sua); x._scored=true; x.scoredAt=_today(); save(); ocRender();
 }

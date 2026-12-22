@@ -3,6 +3,7 @@
 > File này là NGUỒN SỰ THẬT cho toàn bộ phần 🏭 nhà máy VIRAL DOJO trong app (`index.html`, tab `v-viralDojo`).
 > Đọc cùng: `CLAUDE.md` (nguyên tắc bất biến) · `docs/BLUEPRINT.md` (product spec) · `viral-dojo-tri-thuc.html` (giáo trình 6 module).
 > Nguồn gốc dữ liệu: file Lark "VIRAL DOJO – Gửi EcomLegend" (sheet Cài Đặt / Dashboard / Hình thức-Kết hợp / Kiến thức / Phân Tích Chuyên Sâu) + file "4. VIRAL DOJO MASTERY KẾ HOẠCH XÂY KÊNH 2026" (9 sheet nhà máy) + file "5. KẾ HOẠCH VÀ QUẢN LÝ" (Dashboard/Cài Đặt/Master Plan/Lịch Tuần/Data Đo Lường/Triển Khai).
+> Lưu ý: trên Lark, hai file đầu vẫn mang tên khoá học gốc (trước khi hệ thống đổi tên thành VIRAL DOJO); tên gốc được ghi trong bảng đổi tên của repo Agent OS. Tìm trên Lark bằng phần đuôi tên file ("Gửi EcomLegend", "MASTERY KẾ HOẠCH XÂY KÊNH 2026").
 
 ---
 
@@ -128,7 +129,7 @@ S.dna.viralDojo = {
 Với mỗi ý tưởng ĐẠT (≥60%) trong `viralDojo.scored`: form 3 cấp định vị (I/II/III) × (Hình ảnh · Tone giọng · Phong cách · Tỉ lệ thành công % · Chi phí: diễn viên/bối cảnh/thiết bị/tổng). Nút AI đề xuất 3 cấp từ Channel DNA + desc (Cấp I luôn là phương án dùng nguồn lực sẵn có). Lưu `viralDojo.tiers[title]`. DoD: bảng so sánh 3 cấp cạnh nhau + chọn 1 cấp làm "phương án sản xuất".
 
 ### P2 — B1/B2 Phân tích sâu video viral (nâng cấp Trạm 5-6)
-Thêm vào mỗi video ở Trạm 6: 4 câu why (dừng lại/xem hết/xem lại/điểm thành công) + khung B2 (Mở-Thân-Kết × Hình ảnh/Âm thanh, mỗi ô Chi tiết + Nổi bật). AI điền từ caption/transcript. Lưu `viral-dojo.b2[videoLink]`.
+Thêm vào mỗi video ở Trạm 6: 4 câu why (dừng lại/xem hết/xem lại/điểm thành công) + khung B2 (Mở-Thân-Kết × Hình ảnh/Âm thanh, mỗi ô Chi tiết + Nổi bật). AI điền từ caption/transcript. Lưu `viralDojo.b2[videoLink]`.
 
 ### P3 — GENERATE v2 = B5+B7+B8+B9
 Nâng cổng GENERATE hiện tại để ăn `viralDojo`: ý tưởng đã chấm đạt + cấp sản xuất đã chọn (B4) + 18 câu chuyên sâu → sinh: Plan Master (B5) · Khung kịch bản 3 phần (B7) · Kế hoạch tháng 28-30 video đúng cấu trúc cột B8 (KPI, tuyến nội dung, phụ trách, deadline) · Kịch bản chi tiết từng video đúng cột B9 (nội dung · hình ảnh thể hiện · TRÁM). Export .md + .csv.

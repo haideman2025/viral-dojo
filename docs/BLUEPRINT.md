@@ -72,7 +72,7 @@ North-star metric: **số kênh tốt nghiệp có ≥1 video ra đơn trong 30 
 
 ## 8. Rủi ro chính & đối sách
 
-Apify đổi giá/TikTok chặn cào → trừu tượng hoá qua MCP, luôn có 2 actor dự phòng + chế độ nhập tay (app vẫn dùng được không có connector). Người học bỏ giữa chừng → mỗi trạm ≤45 phút, gamification điểm + leaderboard cohort, output từng trạm có giá trị độc lập (Trạm 4 xong là có kho keyword dùng được ngay). Bản quyền giáo trình → VIRAL DOJO là tài liệu nội bộ team đã mua; khi thương mại hoá cần thoả thuận license/hợp tác với bên bán khoá gốc hoặc viết lại curriculum bằng ngôn ngữ + case data riêng (data Oniiz là của mình — khuyến nghị đi hướng này từ tháng 2). AI chấm sai → luôn hiện breakdown điểm theo tiêu chí + nút "phúc khảo" gửi mentor (cohort).
+Apify đổi giá/TikTok chặn cào → trừu tượng hoá qua MCP, luôn có 2 actor dự phòng + chế độ nhập tay (app vẫn dùng được không có connector). Người học bỏ giữa chừng → mỗi trạm ≤45 phút, gamification điểm + leaderboard cohort, output từng trạm có giá trị độc lập (Trạm 4 xong là có kho keyword dùng được ngay). Bản quyền giáo trình → giáo trình gốc (khoá học mua ngoài) mà VIRAL DOJO dựa vào là tài liệu nội bộ team đã mua; khi thương mại hoá cần thoả thuận license/hợp tác với bên bán khoá gốc hoặc viết lại curriculum bằng ngôn ngữ + case data riêng (data Oniiz là của mình — khuyến nghị đi hướng này từ tháng 2). AI chấm sai → luôn hiện breakdown điểm theo tiêu chí + nút "phúc khảo" gửi mentor (cohort).
 
 ---
 *Viral Dojo Blueprint v1.0 · 11/06/2026 · Đi kèm: viral-dojo-mvp.html (Trạm 1 chạy được)*

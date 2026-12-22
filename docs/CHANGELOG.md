@@ -21,5 +21,5 @@
 - Trạm 1 đầy đủ (matrix builder + AI grader/coach/autofill), Brand Vault, Connection Hub (Gemini/Apify/xlsx), Channel DNA export, progress localStorage.
 
 ## v0.3 — 2026-06-12
-- Merge bản full (Trạm 1-6 + GENERATE v1 + Trạm 5 smart-hunt v2) với tab 🏭 VIRAL DOJO (scorecard 1000đ, phân tích chuyên sâu 18 câu, liên kết ý tưởng)
+- Merge bản full (Trạm 1-6 + GENERATE v1 + Trạm 5 smart-hunt v2) với tab 🏭 nhà máy VIRAL DOJO (thẻ điểm 1000đ, phân tích chuyên sâu 18 câu, liên kết ý tưởng)
 - Khôi phục index.html full bị ghi đè ở f720020
