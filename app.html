@@ -1244,11 +1244,14 @@ function legacyNames(x){
   if(!x || typeof x!=='object' || !Object.prototype.hasOwnProperty.call(x,'skuld')) return false;
   const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
   const idOf=v=>!isObj(v)?null:(typeof v.id==='string'&&v.id)?'id\u0001'+v.id:(typeof v.title==='string'&&v.title)?'title\u0001'+v.title:(typeof v.up==='string'&&typeof v.goc==='string')?'link\u0001'+v.up+'\u0001'+v.goc:null;
-  const union=(a,b)=>{ const ib=b.map(idOf), ia=a.map(idOf); if(ib.includes(null)||ia.includes(null)) return b;
-    const seen=new Set(ib), extra=[]; a.forEach((v,i)=>{ if(!seen.has(ia[i])){ seen.add(ia[i]); extra.push(v); } }); return extra.length?b.concat(extra):b; };
+  // danh sách mới, rồi các mục cũ CÓ danh tính mà danh sách mới chưa có; mục cũ không danh tính thì bỏ (không so được),
+  // nhưng không vì nó mà bỏ cả danh sách cũ. Danh sách mới toàn mục không danh tính (câu trả lời theo vị trí): giữ nguyên.
+  const union=(a,b)=>{ const ib=b.map(idOf); if(b.length&&ib.every(i=>i===null)) return b;
+    const seen=new Set(ib.filter(i=>i!==null)), extra=[]; a.forEach(v=>{ const i=idOf(v); if(i!==null&&!seen.has(i)){ seen.add(i); extra.push(v); } }); return extra.length?b.concat(extra):b; };
   const merge=(a,b)=>{ if(Array.isArray(a)&&Array.isArray(b)) return union(a,b);
     if(!isObj(a)||!isObj(b)) return b===undefined?a:b;
-    if(typeof a.pct==='number'&&typeof b.pct==='number') return b;   // một lần chấm là một khối: không ghép hai lần chấm
+    // một lần chấm là một khối, không ghép hai lần chấm: điểm agent (pct) và điểm video / tiêu đề của app (vqa, ttqa: tong)
+    if((typeof a.pct==='number'&&typeof b.pct==='number')||(typeof a.tong==='number'&&typeof b.tong==='number')) return b;
     const o={}; for(const k of Object.keys(a)) if(k!=='__proto__') o[k]=a[k];
     for(const k of Object.keys(b)) if(k!=='__proto__') o[k]=Object.prototype.hasOwnProperty.call(o,k)?merge(o[k],b[k]):b[k]; return o; };
   x.viralDojo = isObj(x.viralDojo) ? merge(x.skuld, x.viralDojo) : x.skuld;

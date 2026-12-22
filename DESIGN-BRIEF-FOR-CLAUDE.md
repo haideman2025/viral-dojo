@@ -10,7 +10,7 @@ Bạn là **Lead Product Designer + Front-end engineer** cho một sản phẩm 
 Nhiệm vụ: **tái thiết kế toàn bộ UI/UX** của app `VIRAL DOJO` để nó trở thành **một ứng dụng thương mại hoàn hảo** — đẹp, hiện đại, dễ dùng, chuyển đổi cao — **mà KHÔNG làm hỏng bất kỳ tính năng nào đang chạy**.
 
 ## SẢN PHẨM LÀ GÌ
-VIRAL DOJO = app "Learn-to-Ship" dạy + tự động hoá việc làm video TikTok bán hàng viral theo phương pháp **VIRAL DOJO (6 trạm)**. Người dùng: chủ shop / nhà sáng tạo / marketer Việt Nam, **không rành kỹ thuật**. Họ trả phí theo tháng (999k/tháng, VIP 1.999k/tháng) nên trải nghiệm phải xứng "trả tiền".
+VIRAL DOJO = app "Learn-to-Ship" dạy + tự động hoá việc làm video TikTok bán hàng viral theo **giáo trình 6 trạm**. Người dùng: chủ shop / nhà sáng tạo / marketer Việt Nam, **không rành kỹ thuật**. Họ trả phí theo tháng (999k/tháng, VIP 1.999k/tháng) nên trải nghiệm phải xứng "trả tiền".
 - Toàn bộ là **1 file `app.html` duy nhất** (HTML + CSS + JS inline), state lưu trong `localStorage['dojo']`, có đăng nhập bằng access-code + đồng bộ đa thiết bị qua Cloudflare Worker. Gọi Gemini API để sinh nội dung.
 - Ngôn ngữ giao diện: **Tiếng Việt** (giữ nguyên).
 
